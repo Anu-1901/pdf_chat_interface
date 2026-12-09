@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Chat Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <div class="supergraphic-bg" aria-hidden="true"></div>
+
+    <header>
+      <div class="header-left">
+        <img src="/assets/brand/Bosch_symbol_logo_black_red_EN.svg" alt="Bosch" class="header-logo">
+        <span class="header-title">PDF Chat Admin</span>
+      </div>
+      <nav class="header-nav">
+        <a href="/">Chat</a>
+        <a href="/admin.html" class="active">Admin</a>
+        <button class="btn btn-outline hidden" id="logout-btn" aria-label="Log out">Logout</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Login Section -->
+      <div id="login-section">
+        <div class="card login-card">
+          <div class="card-title">Admin Login</div>
+          <div id="login-banner" class="banner" role="status" aria-live="polite"></div>
+          <form id="login-form">
+            <div class="form-group">
+              <label for="login-username">Username</label>
+              <input type="text" id="login-username" required autocomplete="username" placeholder="Enter any username">
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter admin password">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%">Login</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Admin Dashboard (hidden until authenticated) -->
+      <div id="admin-section" class="hidden">
+        <div class="page-header">
+          <h1>Admin Dashboard</h1>
+          <p>Upload PDFs to the shared library and chat across all documents.</p>
+        </div>
+
+        <div id="admin-banner" class="banner" role="status" aria-live="polite"></div>
+
+        <!-- Upload Section -->
+        <div class="card">
+          <div class="card-title">Upload PDFs</div>
+          <div class="upload-zone" id="upload-zone">
+            <input type="file" id="file-input" multiple accept=".pdf" aria-label="Choose PDF files">
+            <div class="upload-zone-text">
+              <strong>Click to choose</strong> or drag PDF files here<br>
+              <small>Up to 10 files, 25 MB each</small>
+            </div>
+          </div>
+          <div class="file-list" id="file-list"></div>
+          <div style="margin-top:12px; display:flex; gap:8px;">
+            <button class="btn btn-primary" id="upload-btn" disabled aria-label="Upload PDFs to library">Publish to Library</button>
+            <button class="btn btn-outline" id="clear-files-btn" disabled aria-label="Clear selected files">Clear</button>
+          </div>
+        </div>
+
+        <!-- Library Table -->
+        <div class="card">
+          <div class="card-title">Shared Library</div>
+          <div id="admin-library-status" class="empty-state">Loading...</div>
+        </div>
+
+        <!-- Admin Chat -->
+        <div class="card chat-container">
+          <div class="card-title">Chat with all documents</div>
+          <div class="chat-messages" id="admin-chat-messages">
+            <div class="empty-state" id="admin-chat-empty">Upload documents and start asking questions.</div>
+          </div>
+          <div class="chat-input-area">
+            <label for="admin-chat-input" class="hidden">Your question</label>
+            <input type="text" id="admin-chat-input" placeholder="Ask a question..." aria-label="Your question" disabled>
+            <button class="btn btn-primary" id="admin-chat-send" disabled aria-label="Send question">Send</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>PDF Chat Admin &mdash; Powered by Bosch LLM Farm</footer>
+  </div>
+
+  <div class="loading-overlay" id="loading" aria-live="assertive">
+    <div class="spinner"></div>
+    <span>Processing...</span>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

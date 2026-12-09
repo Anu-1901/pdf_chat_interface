@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import os
 import sqlite3
-from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -12,9 +11,6 @@ import openai
 import streamlit as st
 from dotenv import load_dotenv
 from langchain_openai import AzureChatOpenAI, AzureOpenAIEmbeddings
-from streamlit.errors import StreamlitSecretNotFoundError
-
-from access_control import parse_csv_values, resolve_role
 from document_library import (
     LibraryDocument,
     get_documents,
@@ -192,82 +188,9 @@ def clear_document_state() -> None:
     st.session_state.error_message = None
 
 
-def reset_document() -> None:
+def reset_session() -> None:
     clear_document_state()
     st.session_state.selected_document_ids = []
-
-
-def sign_out() -> None:
-    clear_document_state()
-    st.session_state.selected_document_ids = []
-    st.session_state.authenticated_user_email = None
-    st.logout()
-
-
-def configured_oidc_auth() -> bool:
-    try:
-        auth_settings = st.secrets.get("auth", {})
-    except StreamlitSecretNotFoundError:
-        return False
-    required = (
-        "redirect_uri",
-        "cookie_secret",
-        "client_id",
-        "client_secret",
-        "server_metadata_url",
-    )
-    return isinstance(auth_settings, Mapping) and all(
-        isinstance(auth_settings.get(key), str) and auth_settings[key].strip()
-        for key in required
-    )
-
-
-def authenticate_user() -> tuple[str, str, str] | None:
-    if not configured_oidc_auth():
-        st.title("PDF chat sign-in is not configured")
-        st.error(
-            "Configure an OpenID Connect provider in "
-            "`.streamlit/secrets.toml` before users can sign in. See "
-            "`.streamlit/secrets.toml.example`."
-        )
-        return None
-
-    if not st.user.is_logged_in:
-        st.title("Sign in to PDF chat")
-        st.caption("Use your organization account to access the shared PDF library.")
-        if st.button("Sign in", icon=":material/login:", type="primary"):
-            st.login()
-        return None
-
-    email = st.user.get("email")
-    email_verified = st.user.get("email_verified") is True
-    if not email_verified:
-        st.error(
-            "The identity provider must supply a verified email address to access "
-            "the PDF library."
-        )
-        st.button("Sign out", on_click=sign_out)
-        return None
-
-    role = resolve_role(
-        email,
-        parse_csv_values(os.getenv("PDF_CHAT_ADMIN_EMAILS")),
-        parse_csv_values(os.getenv("PDF_CHAT_ALLOWED_EMAILS")),
-        parse_csv_values(os.getenv("PDF_CHAT_ALLOWED_EMAIL_DOMAINS")),
-        email_verified=email_verified,
-    )
-    if role is None:
-        st.title("You are not authorized to use PDF chat")
-        st.error(
-            "Your account is not on the permitted user list. Ask an administrator "
-            "to add your email or organization domain."
-        )
-        st.button("Sign out", on_click=sign_out)
-        return None
-
-    normalized_email = str(email).strip().casefold()
-    display_name = st.user.get("name") or normalized_email
-    return normalized_email, str(display_name), role
 
 
 def render_sources(answer: Answer) -> None:
@@ -399,33 +322,20 @@ def process_selected_documents(
 
 st.set_page_config(page_title="PDF chat", page_icon=":material/description:", layout="centered")
 initialize_state()
-identity = authenticate_user()
-if identity is None:
-    st.stop()
 
-user_email, display_name, role = identity
-if st.session_state.get("authenticated_user_email") != user_email:
-    clear_document_state()
-    st.session_state.authenticated_user_email = user_email
+user_email = "local"
+display_name = "Local User"
+role = "admin"
 st.session_state.setdefault("selected_document_ids", [])
 
 st.title("Chat with shared PDFs")
 st.caption("Select PDFs from your organization library and ask questions with exact source references.")
 
 with st.sidebar:
-    st.header("Your account")
-    st.text(display_name)
-    st.caption(f"{user_email} · {role}")
-    st.button(
-        "Sign out",
-        icon=":material/logout:",
-        on_click=sign_out,
-        width="stretch",
-    )
     st.button(
         "Clear selection and chat",
         icon=":material/refresh:",
-        on_click=reset_document,
+        on_click=reset_session,
         width="stretch",
     )
     st.divider()
@@ -496,8 +406,8 @@ with st.sidebar:
                         "The shared library could not save the PDFs. Check the "
                         "configured storage path and permissions, then try again."
                     )
-    elif not parse_csv_values(os.getenv("PDF_CHAT_ADMIN_EMAILS")):
-        st.warning("No administrators are configured; PDF uploads are disabled.")
+    else:
+        st.info("Only admin users can upload PDFs.")
 
 try:
     library_documents = list_documents(database_path())

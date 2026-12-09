@@ -1,0 +1,4 @@
+interface:
+  display_name: "Professional RAG Architecture"
+  short_description: "Two-page FastAPI + vanilla frontend RAG application architecture and module contracts"
+  brand_color: "#005691"

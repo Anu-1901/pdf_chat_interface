@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG Authentication"
+  short_description: "Password-based admin auth and public user access for the two-page RAG application"
+  brand_color: "#FF5722"

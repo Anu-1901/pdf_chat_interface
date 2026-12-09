@@ -1,0 +1,4 @@
+interface:
+  display_name: "RAG Document Pipeline"
+  short_description: "End-to-end document processing from upload through ChromaDB persistence"
+  brand_color: "#0097A7"

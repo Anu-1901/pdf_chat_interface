@@ -22,7 +22,7 @@ Do not treat this sequence as optional or defer skill updates or registration un
 
 ## Skill use
 
-The project skills live in `.github/skills/`. Before changing a workflow, identify and follow every skill relevant to the requested change. For an end-to-end PDF chat feature, combine the applicable upload, extraction, chunking, indexing, question-answering, citation, and UI skills rather than following only one layer. Use the quality-check skill when validating a complete change or preparing it for release. Use the Bosch LLM Farm skill whenever implementing or modifying Python chat-model calls through that service; do not impose that provider on unrelated work.
+The project skills live in `.github/skills/`. Before changing a workflow, identify and follow every skill relevant to the requested change. For an end-to-end PDF chat feature, combine the applicable upload, extraction, chunking, indexing, question-answering, citation, and UI skills rather than following only one layer. Use the quality-check skill when validating a complete change or preparing it for release. Use the Bosch LLM Farm skill whenever implementing or modifying Python chat-model calls through that service; do not impose that provider on unrelated work. Use the FastAPI backend skill when scaffolding or modifying REST API endpoints, schemas, and tests. Use the Bosch vanilla web app skill when building or modifying frontend interfaces that require Bosch brand styling and local asset integration.
 
 Available skills:
 - `user-authentication`: OIDC login, verified user identities, server-side admin/user policy, and protected shared-library access.
@@ -35,6 +35,8 @@ Available skills:
 - `streamlit-chat-ui`: multiple uploads, automatic processing, provenance-aware state, readiness, chat, reset, and errors.
 - `pdf-chat-quality-checks`: cross-document retrieval, citation fidelity, security, state, and failure checks.
 - `bosch-llm-farm`: secure Python model configuration and invocation through Bosch LLM Farm.
+- `fastapi-backend`: scaffold and implement clean FastAPI backends for MVPs and POCs with Pydantic v2 schemas, modular routers, and pytest tests.
+- `bosch-vanilla-web-app`: generate Bosch-branded vanilla HTML/CSS/JS web applications using local brand assets, supergraphic, fonts, and industrial design tokens.
 
 Load the actual `SKILL.md` for each applicable skill and follow its procedures and acceptance checks. Do not copy or replace a skill's detailed workflow with a summary here. If no skill applies, proceed using repository conventions.
 

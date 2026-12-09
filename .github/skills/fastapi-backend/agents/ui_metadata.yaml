@@ -1,0 +1,4 @@
+interface:
+  display_name: "FastAPI Backend"
+  short_description: "FastAPI backend scaffolding and implementation for MVPs and POCs"
+  brand_color: "#009688"

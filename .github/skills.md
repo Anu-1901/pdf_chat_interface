@@ -1,6 +1,6 @@
 # Reusable Skills Index
 
-Each feature is isolated under `skills/<skill-name>/SKILL.md`. Coding assistants should identify and review every skill relevant to the task, following the skill-first workflow in `agents/pdf-chat.agent.md` before changing application code.
+Each feature is isolated under `skills/<skill-name>/SKILL.md`. Coding assistants should identify and review every skill relevant to the task, following the skill-first workflow in the applicable agent (`agents/pdf-chat.agent.md` for the Streamlit application, `agents/professional_rag_bot.agent.md` for the FastAPI + vanilla frontend application) before changing application code.
 
 | Skill | Responsibility | Primary output |
 |---|---|---|
@@ -14,6 +14,13 @@ Each feature is isolated under `skills/<skill-name>/SKILL.md`. Coding assistants
 | `pdf-chat-quality-checks` | Validate cross-document retrieval, security, citation fidelity, and UX | Pass/fail report |
 | `bosch-llm-farm` | Configure Bosch chat and embedding clients securely | Reusable authenticated model clients |
 | `user-authentication` | Authenticate users and enforce admin/user library permissions | Verified OIDC identity and server-side role policy |
+| `fastapi-backend` | Scaffold and implement clean FastAPI backends for MVPs and POCs | Modular REST API with Pydantic schemas, routers, and tests |
+| `bosch-vanilla-web-app` | Generate Bosch-branded vanilla HTML/CSS/JS web applications | Production-ready `index.html`, `styles.css`, `app.js` with brand assets |
+| `chromadb-vector-store` | Persist PDF embeddings in a local ChromaDB collection for durable retrieval | Persistent vector store with collection lifecycle management |
+| `admin-password-auth` | Simple password-based admin authentication with JWT sessions | Login/logout endpoints, protected admin routes, public user access |
+| `professional-rag-architecture` | Define two-page FastAPI + vanilla frontend structure, module boundaries, and integration contracts | Project layout, configuration contract, static file serving |
+| `rag-document-pipeline` | Orchestrate upload through extraction, chunking, embedding, and ChromaDB persistence | Fully indexed documents with pipeline-level error handling |
+| `rag-authentication` | Integrate password auth with FastAPI route protection and frontend session management | Protected admin endpoints, public user access, session flow |
 
 ## Cross-assistant conventions
 - `SKILL.md` is the entry point for each skill.

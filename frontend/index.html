@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Chat</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <div class="supergraphic-bg" aria-hidden="true"></div>
+
+    <header>
+      <div class="header-left">
+        <img src="/assets/brand/Bosch_symbol_logo_black_red_EN.svg" alt="Bosch" class="header-logo">
+        <span class="header-title">PDF Chat</span>
+      </div>
+      <nav class="header-nav">
+        <a href="/" class="active">Chat</a>
+        <a href="/admin.html">Admin</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="page-header">
+        <h1>Chat with shared PDFs</h1>
+        <p>Ask questions about the documents in the shared library. Answers include exact source references.</p>
+      </div>
+
+      <div id="banner" class="banner" role="status" aria-live="polite"></div>
+
+      <div id="library-info" class="card">
+        <div class="card-title">Shared Library</div>
+        <div id="library-status" class="empty-state">Loading library...</div>
+      </div>
+
+      <div class="card chat-container" id="chat-section">
+        <div class="card-title">Conversation</div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="empty-state" id="chat-empty">Select documents or start asking questions about the shared library.</div>
+        </div>
+        <div class="chat-input-area">
+          <label for="chat-input" class="hidden">Your question</label>
+          <input type="text" id="chat-input" placeholder="Ask a question about the PDFs..." aria-label="Your question" disabled>
+          <button class="btn btn-primary" id="chat-send" disabled aria-label="Send question">Send</button>
+        </div>
+      </div>
+    </main>
+
+    <footer>PDF Chat &mdash; Powered by Bosch LLM Farm</footer>
+  </div>
+
+  <div class="loading-overlay" id="loading" aria-live="assertive">
+    <div class="spinner"></div>
+    <span>Processing...</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
